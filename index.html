@@ -992,7 +992,7 @@ function nextAttack(){const L_=G.evil?3:Math.min(3,Math.max(G.ph,1+((G.stage+1)>
   G.last2=G.last;G.last=c[0];banner('КОМБО: '+LABEL[c[0]].split(' ·')[0]+' + '+LABEL[c[1]].split(' ·')[0],1300);
   ATK[c[0]]();const t1=G.atkT;ATK[c[1]]();G.atkT=Math.max(t1,G.atkT);return}
  const a=pick(pool);G.last2=G.last;G.last=a;banner(LABEL[a],1100);ATK[a]()}
-function hurt(n){if(G.inv>0||G.state!=='fight')return;if(G.ch.on&&G.ch.god){if(!G.evil)return;n*=.25}if(G.evil)n*=1.6;n=Math.max(1,Math.round(n));G.php=Math.max(0,G.php-n);G.hpLost+=n;G.inv=1.1;if(!G.evil&&G.bhp<G.cap-1){const o=G.bhp;if(G.ph===3)G.bhp=Math.max(G.bhp,G.cap*.34);else if(G.ph===2)G.bhp=Math.max(G.bhp,G.cap*.67);else G.bhp=Math.min(G.cap,G.bhp+Math.round(n*2+G.stage*3));const h=Math.round(G.bhp-o);G.ph=G.bhp>G.cap*.66?1:G.bhp>G.cap*.33?2:3;if(h>0){G.dmgs.push({x:G.bx,y:G.by-70,t:.9,s:'+'+h});burst(G.bx,G.by,8,'#39ff6a')}}G.shake=14;G.hurtT=.5;glitchFx(pk(['rgb','slice','bars']),.35);tone(160,40,0,.25,'sawtooth',.2);
+function hurt(n){if(G.inv>0||G.state!=='fight')return;if(G.ch.on&&G.ch.god){if(!G.evil)return;n*=.25}if(G.evil)n*=1.6;n=Math.max(1,Math.round(n));G.php=Math.max(0,G.php-n);G.hpLost+=n;G.inv=1.1;if(!G.evil&&!G.ch.on&&G.bhp<G.cap-1){const o=G.bhp;if(G.ph===3)G.bhp=Math.max(G.bhp,G.cap*.34);else if(G.ph===2)G.bhp=Math.max(G.bhp,G.cap*.67);else G.bhp=Math.min(G.cap,G.bhp+Math.round(n*2+G.stage*3));const h=Math.round(G.bhp-o);G.ph=G.bhp>G.cap*.66?1:G.bhp>G.cap*.33?2:3;if(h>0){G.dmgs.push({x:G.bx,y:G.by-70,t:.9,s:'+'+h});burst(G.bx,G.by,8,'#39ff6a')}}G.shake=14;G.hurtT=.5;glitchFx(pk(['rgb','slice','bars']),.35);tone(160,40,0,.25,'sawtooth',.2);
  if(G.php<=0)return lose();if(G.php<25&&!G.said.lowp){G.said.lowp=1;quip('Ты слабеешь. Я это чувствую.',2800,1)}else if(Math.random()<.18)quip(pk(G.evil?EVQ:HURT))}
 function exhaust(){G.state='exhaust';G.exT=EXT;pose('tired');G.bul.forEach(b=>burst(b.x,b.y,2,b.c));G.bul=[];G.beams=[];G.rings=[];G.ghosts=[];G.sched=[];G.php=Math.min(100,G.php+12);
  glitchFx('pix',.5);tone(300,40,0,.6,'triangle',.25);quip(pk(TIRED),2800,1);banner('МОРОК ВЫДОХСЯ — БЕЙ ПО НЕМУ!',2200)}
@@ -1043,8 +1043,8 @@ function startQuiz(){const row=G.qpool.length?G.qpool.pop():pk(QB);G.state='quiz
  G.qopts=mix(row.slice(1,5));const z=q('#bqz');z.className='';z.textContent='';z.style.display='block';
  el('h3','❓ ВОПРОС '+G.qi+' / 6 · 30 СЕК',z);const tb=el('div','',z,'tb');el('i','',tb).id='bqt';el('p',row[0],z,'qq');
  const g=el('div','',z,'qg');G.qopts.forEach((o,i)=>{el('button',o,g).onclick=()=>answerQ(i)});
- const hp=el('p','',z,'qh'),hb=el('button','💡 Подсказка (+150 HP боссу)',z,'bhint');
- hb.onclick=()=>{if(G.qa||hb.disabled)return;hb.disabled=true;G.hints++;G.bhp=Math.min(G.cap,G.bhp+150);G.dmgs.push({x:G.bx,y:G.by-60,t:.9,s:'+150'});hp.textContent='💡 '+row[5]}}
+ const hp=el('p','',z,'qh'),hb=el('button',G.ch.on?'💡 Подсказка':'💡 Подсказка (+150 HP боссу)',z,'bhint');
+ hb.onclick=()=>{if(G.qa||hb.disabled)return;hb.disabled=true;G.hints++;if(!G.ch.on){G.bhp=Math.min(G.cap,G.bhp+150);G.dmgs.push({x:G.bx,y:G.by-60,t:.9,s:'+150'})}hp.textContent='💡 '+row[5]}}
 function answerQ(i){if(!G||G.qa)return;G.qa=1;const z=q('#bqz'),ok=i>=0&&G.qopts[i]===G.qrow[1];z.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===G.qrow[1])b.style.borderColor='#39ff6a'});
  if(!ok&&i>=0)z.querySelectorAll('.qg button')[i].style.borderColor='#ff4d6d';
  setTimeout(()=>{if(!G)return;z.classList.add(ok?'fly-b':'fly-s');if(!ok)tone(120,40,0,.5,'sawtooth',.25)},350);
@@ -1124,7 +1124,7 @@ function update(dt){if(G.ch.on&&!G.noticed){G.noticed=1;cheatTalk();return}
  const tx=cl(G.mx,24,W-24),ty=cl(G.my,410,H-24),k=1-Math.exp(-dt*14);G.px+=(tx-G.px)*k;G.py+=(ty-G.py)*k;
  G.parry=Math.max(0,G.parry-dt);G.pcd=Math.max(0,G.pcd-dt);G.inv=Math.max(0,G.inv-dt);
  if(G.ch.on&&G.ch.auto&&(G.state==='exhaust'||(G.ch.atk&&G.state==='fight')))hitBoss(G.bx,G.by-30,G.evil?1:HIT);if(G.state!=='exhaust'&&G.state!=='fight')return;
- if(G.evil&&G.state==='fight'){G.bhp=Math.min(G.cap,G.bhp+dt*12);const p2=G.bhp>G.cap*.66?1:G.bhp>G.cap*.33?2:3;if(p2<G.ph)G.ph=p2}
+ if(G.evil&&!G.ch.on&&G.state==='fight'){G.bhp=Math.min(G.cap,G.bhp+dt*12);const p2=G.bhp>G.cap*.66?1:G.bhp>G.cap*.33?2:3;if(p2<G.ph)G.ph=p2}
  if(G.state==='exhaust'){G.exT-=dt;if(G.exT<=0)recover();return}
  G.sta-=dt*8;G.atkT-=dt;
  for(let i=G.sched.length-1;i>=0;i--){const s=G.sched[i];s.t-=dt;if(s.t<=0){G.sched.splice(i,1);s.fn()}}
