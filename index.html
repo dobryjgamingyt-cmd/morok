@@ -1550,42 +1550,28 @@ b.onclick=()=>window.open('https://www.donationalerts.com/r/glowyt','_blank','no
 (function(){const k=load('morok_main',null)||load('morok_last',null);if(!k||user)return;const u=users.find(x=>key(x.n)===k);if(u){user=u;pushAcc(u).catch(()=>{});intro()}})();
 </script>
 <style>
-#pz,#news{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:#080a18;color:#eef}
-#pz>div,#news>div{max-width:360px;width:100%;max-height:100%;overflow:auto;text-align:center}
+#news{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:#080a18;color:#eef}
+#news>div{max-width:360px;width:100%;max-height:100%;overflow:auto;text-align:center}
 #news li{text-align:left;margin:8px 0}
-#pzb{display:block;margin:8px 0 0 auto;min-height:36px;padding:0 12px}
 #ver{cursor:pointer}
 #wall.h1{inset:-24px;transition:transform .35s ease-out}
 #wall.h2{background-position:75% center}
 #rain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35}#rain[hidden]{display:none}
 </style>
 <script>
-/* v1.23: пауза, Enter для ответа, «Что нового» */
+/* v1.23: Enter для ответа, «Что нового» */
 (function(){
-const b=document.createElement('button');b.id='pzb';b.type='button';b.textContent='⏸ Пауза';$('#hud').append(b);
-new MutationObserver(()=>{b.hidden=mode==='room'}).observe($('#s'),{childList:true});
 function modal(id,title){const o=document.createElement('div');o.id=id;o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',title);
 const c=document.createElement('div'),h=document.createElement('h2');h.textContent=title;c.append(h);o.append(c);document.body.append(o);return c}
 function close(c,label){const x=document.createElement('button');x.className='go wide';x.textContent=label;c.append(x);x.focus();return x}
-let wait;
-function pause(){clearTimeout(wait);
-if(!playing||mode==='room'||window.__boss||$('#pz'))return;
-const left=(window.__show||0)-Date.now();
-if(left>0){wait=setTimeout(pause,left+50);return}
-const at=Date.now(),id=run;clearInterval(tick);$('main').inert=true;
-const c=modal('pz','Пауза'),p=document.createElement('p');p.textContent='Взлом остановлен. Морок ждёт.';c.append(p);
-close(c,'Продолжить').onclick=()=>{$('#pz').remove();$('main').inert=false;
-if(!playing||id!==run)return;t0+=Date.now()-at;clearInterval(tick);tick=setInterval(()=>add(RATE),1000)}}
-b.onclick=pause;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else clearTimeout(wait)});
 document.addEventListener('keydown',e=>{
-if(e.key==='Escape'){const x=document.querySelector('#pz button,#news button');if(x)x.click();return}
+if(e.key==='Escape'){const x=document.querySelector('#news button');if(x)x.click();return}
 if(e.key!=='Enter'||e.repeat||e.isComposing||!e.target.matches('#s input'))return;
 const go=document.querySelector('#s button.go:not([disabled]):not([hidden])');if(go){e.preventDefault();go.click()}});
 const v=$('#ver');v.tabIndex=0;v.setAttribute('role','button');v.title='Что нового';
 function news(){if(playing||$('#news'))return;const c=modal('news','Что нового');
 [['v1.23.alpha.4',['Двое новых обоев по секретным кодам. Одни слегка следуют за курсором или пальцем.','Ещё один секретный код с необычным эффектом.','Выбор обоев находится в настройках.']],
-['v1.23.alpha.3',['Кнопка «Пауза» во время прохождения (кроме комнат).','Пауза включается сама, если свернуть игру.','Enter отправляет ответ.','Это окно открывается по нажатию на номер версии.']]].forEach(([n,list])=>{
+['v1.23.alpha.3',['Enter отправляет ответ.','Это окно открывается по нажатию на номер версии.']]].forEach(([n,list])=>{
 const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=n;list.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});c.append(h,u)});
 close(c,'Закрыть').onclick=()=>$('#news').remove()}
 v.onclick=news;v.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();news()}};
