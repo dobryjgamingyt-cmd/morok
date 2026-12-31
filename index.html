@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>МОРОК 1.23.alpha.4</title>
+<title>МОРОК 01.01.alpha.5</title>
 <meta name="claude:search" content="Игра-квест на русском про выдуманный взлом. Игрок проходит головоломки: фишинг, пароль, шифр, логи, порты и память, чтобы остановить хакера Морока. Есть друзья и комнаты на 2–4 игрока.">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +84,7 @@ $('#hb').onclick=()=>{if(mode==='hard')return;hints++;say(hint,true);add(15)};
 
 const screen_={width:innerWidth,height:innerHeight};
 function intro(){document.documentElement.classList.remove('hk');playing=false;$('#hud').style.display='none';$('#hb').hidden=true;
-screen('<h1>МОРОК</h1><p class="morok">С наступающим. Я уже здесь.<br>У тебя сейчас '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})+', экран '+screen_.width+'×'+screen_.height+'. Пока ты смотришь на снежинки, я открываю твои двери.</p><p>Пройди все этапы за 20 минут, пока взлом не дошёл до 100%. Каждая ошибка ускоряет взлом. Запоминай числа: они нужны в конце. Не закрывай страницу.</p>');
+screen('<h1>МОРОК</h1><p class="morok">С Новым годом. Я уже здесь.<br>У тебя сейчас '+new Date().toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})+', экран '+screen_.width+'×'+screen_.height+'. Пока ты смотришь на снежинки, я открываю твои двери.</p><p>Пройди все этапы за 20 минут, пока взлом не дошёл до 100%. Каждая ошибка ускоряет взлом. Запоминай числа: они нужны в конце. Не закрывай страницу.</p>');
 [['normal','Обычный режим · 20 минут · рекорды'],['hard','Хардкор · 7 минут, без подсказок, 1-я ошибка = взлом 90%, дальше +1% за ошибку'],['daily','Ежедневное задание · 6 этапов · раз в день · награда 50 🪙'],['easy','Для новичков · без таймера, рекордов, монет и достижений (кроме «Тренировка»)']].forEach(([m,t],i)=>btn(t,()=>begin(m),'#s',i?'wide':'go wide'));facts.forEach(f=>spy(f.t))}
 
 function next(){run++;lvl++;if(lvl>1&&mode!=='room'&&mode!=='hard')add(-5);$('#lv').textContent=lvl;$('#hb').hidden=false;(ORDER||STAGES)[lvl-1]();spy('МОРОК видит: '+facts[(lvl-1)%facts.length].t)}
@@ -170,7 +170,7 @@ note(3500,'+7 900 000-МОРОК','СРОЧНО! Старый код отмен�
 btn('Подтвердить',()=>$('#a').value.trim()===code?end('Победа','Морок отключён, отчёт отправлен, курсовая спасена. Осталось только её дописать.'):fail('Код неверный. Чьему сообщению вы поверили?',8),'#s','go wide')}
 
 function end(t,d){if(t==='Победа')hit();playing=false;run++;clearInterval(tick);$('#hb').hidden=true;window.MS=Date.now()-t0;
-screen('<h2>'+t+'</h2><p>'+d+'</p><div class="card">Время: '+fmt(MS)+'<br>Ошибок: '+errs+'<br>Уровень взлома: '+Math.floor(hack)+'%</div><p><b>🎄 С наступающим! Это игра:</b> ничего не взломано, ваши файлы и данные никто не читал и не отправлял.</p><p class="dim">В жизни: не сообщайте коды из СМС, проверяйте адрес отправителя, включите двухфакторную защиту.</p><p class="morok">Это еще не конец!</p>');btn('В начало',intro,'#s','go wide')}
+screen('<h2>'+t+'</h2><p>'+d+'</p><div class="card">Время: '+fmt(MS)+'<br>Ошибок: '+errs+'<br>Уровень взлома: '+Math.floor(hack)+'%</div><p><b>🎄 С Новым годом! Это игра:</b> ничего не взломано, ваши файлы и данные никто не читал и не отправлял.</p><p class="dim">В жизни: не сообщайте коды из СМС, проверяйте адрес отправителя, включите двухфакторную защиту.</p><p class="morok">Это еще не конец!</p>');btn('В начало',intro,'#s','go wide')}
 function lose(){const at=lvl;end('Доступ получен','Морок прорвался через защиту '+at+'.');
 if(mode!=='hard')btn('Вернуть защиту',()=>{playing=true;hack=40;lvl=at-1;clearInterval(tick);tick=setInterval(()=>add(RATE),1000);add(0);next();add(5)})}
 intro();
@@ -403,7 +403,7 @@ button:hover{transform:none}
 .pan{background:#050712;border-radius:12px 0 0 12px}
 #ver{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;font:12px 'IBM Plex Mono',monospace;color:var(--dim);background:rgba(8,10,24,.84);border-radius:8px;padding:4px 8px}
 </style>
-<div id="ver">v1.23.alpha.4</div>
+<div id="ver">v01.01.alpha.5</div>
 <script>
 $('#tot').textContent=STAGES.length;
 (function(){const g=document.createElement('div');g.id='gl';const C=['#ff4d5e','#ffd166','#4be0bd','#5aa9ff','#ff8ad8'],n=13;
@@ -830,7 +830,7 @@ const _se=settings;settings=function(){_se();const p=$('#set');
 const b=[...p.querySelectorAll('button')].find(x=>x.textContent==='Сменить игрока');
 if(b){b.textContent='🚪 Выйти из аккаунта';b.onclick=()=>cfm2('Вы точно хотите выйти из аккаунта?',()=>{user=null;save('morok_last',null);playing=false;run++;clearInterval(tick);closeAllP();intro()})}
 if(user){const g=document.createElement('div');g.style.height='160px';p.append(g);el('button','Удалить этот аккаунт',p,'wide dz').onclick=()=>cfm2('Вы точно хотите удалить аккаунт? Профиль, победы, монеты и эффекты будут стёрты навсегда.',delAcc)}};
-document.title='МОРОК 1.23.alpha.4';$('#ver').textContent='v1.23.alpha.4';
+document.title='МОРОК 01.01.alpha.5';$('#ver').textContent='v01.01.alpha.5';
 })();
 </script>
 
@@ -1570,12 +1570,40 @@ if(e.key!=='Enter'||e.repeat||e.isComposing||!e.target.matches('#s input'))retur
 const go=document.querySelector('#s button.go:not([disabled]):not([hidden])');if(go){e.preventDefault();go.click()}});
 const v=$('#ver');v.tabIndex=0;v.setAttribute('role','button');v.title='Что нового';
 function news(){if(playing||$('#news'))return;const c=modal('news','Что нового');
-[['v1.23.alpha.4',['Двое новых обоев по секретным кодам. Одни слегка следуют за курсором или пальцем.','Ещё один секретный код с необычным эффектом.','Выбор обоев находится в настройках.']],
+[['v01.01.alpha.5',['Поздравление теперь новогоднее.','Где-то спрятан подарок. Где именно, не скажем.']],
+['v1.23.alpha.4',['Двое новых обоев по секретным кодам. Одни слегка следуют за курсором или пальцем.','Ещё один секретный код с необычным эффектом.','Выбор обоев находится в настройках.']],
 ['v1.23.alpha.3',['Enter отправляет ответ.','Это окно открывается по нажатию на номер версии.']]].forEach(([n,list])=>{
 const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=n;list.forEach(t=>{const l=document.createElement('li');l.textContent=t;u.append(l)});c.append(h,u)});
 close(c,'Закрыть').onclick=()=>$('#news').remove()}
 v.onclick=news;v.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();news()}};
 })();
+</script>
+<style>
+#gift{position:fixed;inset:0;z-index:9999;background:rgba(5,7,20,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#fff}
+#gift canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gift>*:not(canvas){position:relative}
+#gift .box{font-size:96px;background:none;border:0;cursor:pointer}
+</style>
+<script>
+/* секретный подарок: 7 быстрых нажатий на заголовок МОРОК */
+(()=>{let n=0,last=0;
+const W=['В этом году пароли будут надёжными, а баги — трусливыми.','Тебя ждёт победа с первой попытки. Ну, почти с первой.','Кто-то очень обрадуется твоему сообщению. Напиши первым.','Год принесёт удачу там, где раньше было «Ошибка».'];
+document.addEventListener('click',e=>{
+const h=e.target.closest&&e.target.closest('h1');if(!h||h.textContent.trim()!=='МОРОК'||window.__boss||document.getElementById('gift'))return;
+const t=Date.now();n=t-last<700?n+1:1;last=t;if(n<7)return;n=0;
+const g=document.createElement('div');g.id='gift';
+g.innerHTML='<canvas></canvas><h2>Ты нашёл подарок</h2><button type="button" class="box" aria-label="Открыть подарок">🎁</button><p>Нажми на коробку.</p>';
+document.body.append(g);
+const box=g.querySelector('.box');
+box.onclick=()=>{box.disabled=true;box.textContent='🎆';
+g.querySelector('h2').textContent='Даже Морок сегодня добрый';
+g.querySelector('p').textContent=W[Math.random()*W.length|0];
+const x=document.createElement('button');x.type='button';x.textContent='Закрыть';x.onclick=()=>g.remove();g.append(x);
+const c=g.querySelector('canvas'),d=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let p=[],f=0;(function step(){if(!g.isConnected)return;
+if(f%35===0&&f<420){const a=Math.random()*c.width,b=Math.random()*c.height*.6,col='hsl('+(Math.random()*360|0)+',90%,65%)';for(let i=0;i<50;i++){const q=Math.random()*6.283,v=1+Math.random()*4;p.push({x:a,y:b,u:Math.cos(q)*v,w:Math.sin(q)*v,l:60,c:col})}}
+f++;d.clearRect(0,0,c.width,c.height);p=p.filter(o=>o.l-->0);for(const o of p){o.x+=o.u;o.y+=o.w;o.w+=.05;d.globalAlpha=o.l/60;d.fillStyle=o.c;d.fillRect(o.x,o.y,3,3)}
+if(f<420||p.length)requestAnimationFrame(step)})()}})})();
 </script>
 </body>
 </html>
