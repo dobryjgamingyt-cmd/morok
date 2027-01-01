@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>МОРОК 01.01.alpha.7</title>
+<title>МОРОК 01.01.alpha.8</title>
 <meta name="claude:search" content="Игра-квест на русском про выдуманный взлом. Игрок проходит головоломки: фишинг, пароль, шифр, логи, порты и память, чтобы остановить хакера Морока. Есть друзья и комнаты на 2–4 игрока.">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 <style>
@@ -233,12 +233,16 @@ const MODR=(()=>{
 const glow=n=>String(n).toLowerCase()==='glow';
 const LK={a:'а',b:'б',c:'с',e:'е',i:'и',k:'к',m:'м',o:'о',p:'р',t:'т',u:'и',x:'х',y:'у',z:'з',0:'о',3:'з',6:'б'};
 const RU=/хуй|пизд|бляд|долбоеб|пид[оа]р|педик(?!юр)|педрил|залуп|г[ао]ндон|шлюх|дроч|г[ао]вн[оаюе]|муда[кч]|мудил|мудозв|^бля(т|$)|^(на|по|ни|о|а|до|за|от|с)?ху[яюеи]|^(за|у|вы|на|по|до|от|отъ|подъ|объ|разъ|съ|сь|въ|пере|при|недо|мозго)?еб([алнуиоы]|ен|$)|^(сука|суки|суку|сукой|сучара|сучка|сукин|манда|манду)$/;
-const EN=/fuck|^(bull)?shit(?!ak)|bitch|asshole|nigg(a|er)|faggot|whore|^cunt|pizd|blya[td]|pid[oa]r|mudak|zalup|gandon|^(na|po)?(huy|huj|xyu|xuy|xui|xuj|huilo|huesos)$|^(za|vy|na|po)?(ebat|eban|eblan)|^(suka|cyka)$|^(na|po)?hui(nya)?$|^(za|vy|na|po)?ebal|^ebu$/;
+const EN=/fuck|^(bull)?shit(?!ak)|bitch|asshole|nigg(a|er)|faggot|whore|^cunt|pizd|blya[td]|pid[oa]r|mudak|zalup|gandon|^(na|po)?(huy|huj|xyu|xuy|xui|xuj|huilo|huesos)$|^(za|vy|na|po)?(ebat|eban|eblan)|^(suka|cyka)$|^(s[uy]k[ai]|cyk[ai])$|^(na|po)?hui(nya)?$|^(za|vy|na|po)?ebal|^ebu$/;
 const word=w=>{const v=[w,w.replace(/(.)\1+/g,'$1')];if(/[а-я]/.test(w))v.push(...v.map(x=>x.replace(/[a-z036]/g,c=>LK[c]||c)));return v.some(x=>RU.test(x.replace(/(стра|пси)ху/g,'$1_'))||EN.test(x))};
 const mat=s=>{const t=String(s||'').toLowerCase().replace(/ё/g,'е').match(/[a-zа-я0-9]+/g)||[],all=[];let one='';for(const x of [...t,'']){if(x.length===1)one+=x;else{all.push(one,x);one=''}}return all.some(w=>w&&(word(w)||w.split(/\d+/).some(word)))};
 const link=s=>/[@＠]|:\/\/|www\.|t\.me|[a-zа-я0-9-]{2,}\.(ru|рф|su|com|net|org|me|gg|io|xyz|top|cc|tv|by|ua|kz|info|site|online|shop|link|pro|app|dev|ly)(?![a-zа-я0-9])/i.test(s);
 const why=(s,a)=>glow(a)?'':mat(s)?'Мат запрещён.':link(s)?'Ссылки и имена с «@» запрещены.':'';
-return{glow,why,login:n=>!glow(n)&&(mat(n)||/[а-яё]/i.test(n)),name:(s,a)=>!!why(s,a)||(!glow(a)&&/[✓✔☑✅]/.test(s)),
+/* строгая проверка только для новых ников и имён: ничего не удаляет */
+const BAD=/s[uy]k[aiu]|s1k[a4]|cyk[ai]|c[yu]ka|sooka|suchk|suchar|bly?a[td]|blya|blia|p[iue]zd|h[uy][ijy]|x[uy][ijy]|ebal|eban|ebat|eblan|dolbo[ey]b|mud[ai][kl]|p[ie]d[oa]?r|pedik|g[ao]ndon|zalup|shl[yu]u?[hx]|droch|govn|gavn|f+u+c*k|fck|shit|bitch|btch|cunt|dick|nigg|niga|fag|porn|sex|penis|whore|slut/;
+const strict=n=>{const l=String(n).toLowerCase(),leet=l.replace(/[01345678]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',6:'b',7:'t',8:'b'})[c]);
+return[l,leet,l.replace(/[^a-zа-яё]/g,''),leet.replace(/[^a-zа-яё]/g,'')].flatMap(v=>[v,v.replace(/(.)\1+/g,'$1')]).some(v=>BAD.test(v.replace(/asuka|tsuka|shui|lebanon|essex|dickens|ashita/g,'_')))};
+return{strict:n=>!glow(n)&&strict(n),glow,why,login:n=>!glow(n)&&(mat(n)||/[а-яё]/i.test(n)),name:(s,a)=>!!why(s,a)||(!glow(a)&&/[✓✔☑✅]/.test(s)),
 clean:(t,a)=>{t=String(t||'');if(!why(t,a))return t;const r=t.split(/(\s+)/).map(w=>why(w,a)?'***':w).join('');return why(r,a)?'***':r}};
 })();
 users=users.filter(u=>!MODR.login(u.n));save('morok_users',users);
@@ -305,9 +309,9 @@ btn('Войти',async()=>{if(authBusy)return;const n=nm(),pw=$('#lp').value;if(
 authBusy=1;say('Проверяю…',true);let r;try{r=await tryLogin(n,pw)}catch(e){r={msg:'Не удалось войти. Попробуйте ещё раз.'}}authBusy=0;
 if(r.u)return setUser(r.u);say(r.msg)},'#s','go wide');
 btn('Забыли пароль?',forgot);btn('Назад',auth)}
-function reg(){authBase();screen('<h1>МОРОК</h1><p>Придумайте пароль для входа. Почта нужна, чтобы восстановить пароль и не потерять рекорд.</p>'+fld('ln','Логин')+fld('le','Почта для восстановления пароля','email','email')+fld('lp','Пароль','password','new-password')+fld('l2','Повторите пароль','password','new-password'));
+function reg(){const glow4=MODR.glow;authBase();screen('<h1>МОРОК</h1><p>Придумайте пароль для входа. Почта нужна, чтобы восстановить пароль и не потерять рекорд.</p>'+fld('ln','Логин (4–10: английские буквы и цифры)')+fld('le','Почта для восстановления пароля','email','email')+fld('lp','Пароль','password','new-password')+fld('l2','Повторите пароль','password','new-password'));
 btn('Зарегистрироваться',async()=>{if(authBusy)return;const n=nm(),e=$('#le').value.trim().toLowerCase(),p=$('#lp').value;
-if(n.length<2)return say('Логин от 2 символов.');if(!/^[A-Za-z0-9]+$/.test(n))return say('В логине только английские буквы и цифры 0–9.');if(MODR.name(n,n))return say('В логине нельзя мат, ссылки, «@» и галочки.');if(!/^\S+@\S+\.\S+$/.test(e))return say('Проверьте адрес почты.');
+if(!glow4(n)&&(n.length<4||n.length>10))return say('Логин от 4 до 10 символов.');if(!/^[A-Za-z0-9]+$/.test(n))return say('В логине только английские буквы и цифры 0–9.');if(MODR.name(n,n)||MODR.strict(n))return say('В логине нельзя мат, ссылки, «@» и галочки.');if(!/^\S+@\S+\.\S+$/.test(e))return say('Проверьте адрес почты.');
 if(p.length<4)return say('Пароль от 4 символов.');if(p!==$('#l2').value)return say('Пароли не совпадают.');
 if(users.find(x=>same(x.n,n)))return say(DUP);
 authBusy=1;say('Проверяю…',true);
@@ -403,7 +407,7 @@ button:hover{transform:none}
 .pan{background:#050712;border-radius:12px 0 0 12px}
 #ver{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:60;font:12px 'IBM Plex Mono',monospace;color:var(--dim);background:rgba(8,10,24,.84);border-radius:8px;padding:4px 8px}
 </style>
-<div id="ver">v01.01.alpha.7</div>
+<div id="ver">v01.01.alpha.8</div>
 <script>
 $('#tot').textContent=STAGES.length;
 (function(){const g=document.createElement('div');g.id='gl';const C=['#ff4d5e','#ffd166','#4be0bd','#5aa9ff','#ff8ad8'],n=13;
@@ -830,7 +834,7 @@ const _se=settings;settings=function(){_se();const p=$('#set');
 const b=[...p.querySelectorAll('button')].find(x=>x.textContent==='Сменить игрока');
 if(b){b.textContent='🚪 Выйти из аккаунта';b.onclick=()=>cfm2('Вы точно хотите выйти из аккаунта?',()=>{user=null;save('morok_last',null);playing=false;run++;clearInterval(tick);closeAllP();intro()})}
 if(user){const g=document.createElement('div');g.style.height='160px';p.append(g);el('button','Удалить этот аккаунт',p,'wide dz').onclick=()=>cfm2('Вы точно хотите удалить аккаунт? Профиль, победы, монеты и эффекты будут стёрты навсегда.',delAcc)}};
-document.title='МОРОК 01.01.alpha.7';$('#ver').textContent='v01.01.alpha.7';
+document.title='МОРОК 01.01.alpha.8';$('#ver').textContent='v01.01.alpha.8';
 })();
 </script>
 
@@ -1345,9 +1349,9 @@ window.profExtra=(p,n,me,d)=>{const q=me?user:d||{};p._sv=null;p._note=null;
  bn.onclick=()=>fb.click();
  fb.onchange=()=>readImg(fb.files[0],480,160,c=>{const v=c.toDataURL('image/jpeg',.72);draft().bn=v;setBn(v);bxv();mark();fb.value=''});
  const cur=user.dn||user.n,left=user.dnAt?Math.ceil((user.dnAt+30*864e5-Date.now())/864e5):0;
- const nm=document.createElement('input');nm.maxLength=16;nm.placeholder='Отображаемое имя (2–16)';nm.value=DR&&DR.u===key(user.n)&&DR.dn!==undefined?DR.dn:cur;row.append(nm);
+ const nm=document.createElement('input');nm.maxLength=10;nm.placeholder='Отображаемое имя (4–10)';nm.value=DR&&DR.u===key(user.n)&&DR.dn!==undefined?DR.dn:cur;row.append(nm);
  if(left>0){nm.disabled=true;nm.value=cur;el('p','Имя можно сменить через '+left+' дн.',row,'dim')}
- else nm.oninput=()=>{const v=nm.value.trim().replace(/\s+/g,' ');if(v&&v!==cur)draft().dn=v.slice(0,16);else if(DR)delete DR.dn;mark()};
+ else nm.oninput=()=>{const v=nm.value.trim().replace(/\s+/g,' ');if(v&&v!==cur)draft().dn=v.slice(0,10);else if(DR)delete DR.dn;mark()};
  const ta=document.createElement('textarea');ta.maxLength=140;ta.rows=2;ta.placeholder='Описание профиля (до 140 символов)';ta.value=eff('bio');row.append(ta);ta.oninput=()=>{draft().bio=ta.value.slice(0,140);mark()};
  const repaint=()=>paintBg(p,{ib:eff('ib'),ibi:eff('ibi')},imm);
  if(!imm)el('p','🔒 Свой фон профиля открывается достижением «Бессмертный».',row,'dim');
@@ -1363,10 +1367,10 @@ window.profExtra=(p,n,me,d)=>{const q=me?user:d||{};p._sv=null;p._note=null;
   try{
    let nv=null;
    if(D.dn!==undefined&&D.dn!==cur){nv=String(D.dn).trim().replace(/\s+/g,' ');
-    if(nv.length<2||nv.length>16){note.textContent='Имя: от 2 до 16 символов.';sv.disabled=false;return}
+    if(!MODR.glow(user.n)&&(nv.length<4||nv.length>10)){note.textContent='Имя: от 4 до 10 символов.';sv.disabled=false;return}
     await loadPRC();const k=key(nv);
     if(Object.values(window.PRC).some(x=>x.n&&key(x.n)!==key(user.n)&&(key(x.n)===k||(x.dn&&key(x.dn)===k)))||users.some(u=>u!==user&&key(u.n)===k)){note.textContent='Это имя занято.';sv.disabled=false;return}}
-   const bad=D.bio!==undefined&&MODR.why(D.bio,user.n);if(bad||(nv&&MODR.name(nv,user.n))){note.textContent=bad?'Описание: '+bad:'В имени нельзя мат, ссылки, «@» и галочки.';sv.disabled=false;return}
+   const bad=D.bio!==undefined&&MODR.why(D.bio,user.n);if(bad||(nv&&(MODR.name(nv,user.n)||(!MODR.glow(user.n)&&MODR.strict(nv))))){note.textContent=bad?'Описание: '+bad:'В имени нельзя мат, ссылки, «@» и галочки.';sv.disabled=false;return}
    if(nv){user.dn=nv;user.dnAt=Date.now()}
    if(D.av!==undefined)user.av=D.av;
    if(D.bio!==undefined)user.bio=String(D.bio).trim().slice(0,140);
@@ -1573,7 +1577,8 @@ const go=document.querySelector('#s button.go:not([disabled]):not([hidden])');if
 const v=$('#ver');v.tabIndex=0;v.setAttribute('role','button');v.title='Что нового';
 const mark=()=>v.classList.toggle('new',load('morok_seen','')!==v.textContent);mark();
 function news(){if(playing||$('#news'))return;save('morok_seen',v.textContent);mark();const c=modal('news','Что нового');
-[['v01.01.alpha.7',['Кнопка «ТГК автора».','Коды нужно вводить точно так, как они написаны, с учётом регистра.','Логин: только английские буквы и цифры. Аккаунты с русскими буквами удаляются.','Мат в никах запрещён.','Номер версии подсвечивается, пока вы не посмотрели, что нового.']],
+[['v01.01.alpha.8',['Новые логины и имена: от 4 до 10 символов.','Защита от мата в никах стала строже.']],
+['v01.01.alpha.7',['Кнопка «ТГК автора».','Коды нужно вводить точно так, как они написаны, с учётом регистра.','Логин: только английские буквы и цифры. Аккаунты с русскими буквами удаляются.','Мат в никах запрещён.','Номер версии подсвечивается, пока вы не посмотрели, что нового.']],
 ['v01.01.alpha.6',['Монет за победы и босса теперь выдаётся меньше.','На телефоне кнопка ульты переехала к остальным кнопкам боя.']],
 ['v01.01.alpha.5',['Поздравление теперь новогоднее.','Где-то спрятан подарок. Где именно, не скажем.']],
 ['v1.23.alpha.4',['Двое новых обоев по секретным кодам. Одни слегка следуют за курсором или пальцем.','Ещё один секретный код с необычным эффектом.','Выбор обоев находится в настройках.']],
